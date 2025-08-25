@@ -1,0 +1,47 @@
+{
+  "resourceType": "GMProject",
+  "resourceVersion": "1.0",
+  "name": "Sample GMS2 Project",
+  "configs": [
+    {
+      "name": "Default",
+      "targets": [
+        {
+          "targetType": "GMS2",
+          "name": "GMS2"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resourceType": "GMScript",
+      "name": "player_movement",
+      "path": "scripts/player_movement.yy"
+    },
+    {
+      "resourceType": "GMScript",
+      "name": "game_utils",
+      "path": "scripts/game_utils.yy"
+    },
+    {
+      "resourceType": "GMObject",
+      "name": "obj_player",
+      "path": "objects/obj_player.yy"
+    },
+    {
+      "resourceType": "GMSprite",
+      "name": "spr_player",
+      "path": "sprites/spr_player.yy"
+    },
+    {
+      "resourceType": "GMRoom",
+      "name": "rm_level1",
+      "path": "rooms/rm_level1.yy"
+    }
+  ],
+  "parent": {
+    "name": "Projects",
+    "path": "folders/Projects.yy"
+  }
+}

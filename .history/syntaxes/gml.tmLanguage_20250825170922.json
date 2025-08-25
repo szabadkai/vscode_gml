@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vscode/master/extensions/theme-seti/syntaxes/tmlanguage.schema.json",
+  "name": "GameMaker Language",
+  "scopeName": "source.gml",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#functions" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-slash.gml", "match": "//.*$" },
+        { "name": "comment.block.gml", "begin": "/\\*", "end": "\\*/" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        { "name": "string.quoted.double.gml", "begin": '"', "end": '"', "patterns": [{ "match": "\\\\.", "name": "constant.character.escape.gml" }] },
+        { "name": "string.quoted.single.gml", "begin": "'", "end": "'", "patterns": [{ "match": "\\\\.", "name": "constant.character.escape.gml" }] }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.gml", "match": "\\b(0x[0-9A-Fa-f]+|[0-9]+(\\.[0-9]+)?)\\b" }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        { "name": "keyword.control.gml", "match": "\\b(if|else|switch|case|default|break|continue|return|exit|for|while|do|repeat|with|function|var|let|globalvar|enum|try|catch|throw)\\b" },
+        { "name": "storage.type.gml", "match": "\\b(var|let|const|function|enum)\\b" },
+        { "name": "constant.language.gml", "match": "\\b(true|false|undefined|self|other|global|noone)\\b" }
+      ]
+    },
+    "types": {
+      "patterns": [
+        { "name": "support.type.gml", "match": "\\b(int32|int64|float|string|array|struct)\\b" }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        { "name": "entity.name.function.gml", "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()" }
+      ]
+    }
+  }
+}
+

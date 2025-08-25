@@ -1,0 +1,71 @@
+{
+    "name": "vscode-gml",
+    "displayName": "GameMaker Studio 2 - GML Support",
+    "description": "Syntax highlighting, snippets, and basic asset helpers for GameMaker Studio 2 (GML).",
+    "version": "0.0.1",
+    "publisher": "szabadkai",
+    "engines": {
+        "vscode": ">=1.85.0"
+    },
+    "categories": [
+        "Programming Languages",
+        "Snippets",
+        "Other"
+    ],
+    "activationEvents": [
+        "onLanguage:gml",
+        "onCommand:gml.createScript"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "languages": [
+            {
+                "id": "gml",
+                "aliases": [
+                    "GML",
+                    "GameMaker Language"
+                ],
+                "extensions": [
+                    ".gml"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "gml",
+                "scopeName": "source.gml",
+                "path": "./syntaxes/gml.tmLanguage.json"
+            }
+        ],
+        "snippets": [
+            {
+                "language": "gml",
+                "path": "./snippets/gml.code-snippets"
+            }
+        ],
+        "commands": [
+            {
+                "command": "gml.createScript",
+                "title": "GMS2: Create Script",
+                "category": "GMS2"
+            }
+        ]
+    },
+    "scripts": {
+        "compile": "tsc -p .",
+        "watch": "tsc -w -p .",
+        "vscode:prepublish": "npm run compile",
+        "package": "npx @vscode/vsce package",
+        "test": "echo 'No tests yet'"
+    },
+    "devDependencies": {
+        "@types/node": "^24.3.0",
+        "@types/vscode": "^1.103.0",
+        "@vscode/test-electron": "^2.5.2",
+        "@vscode/vsce": "^3.6.0",
+        "typescript": "^5.9.2",
+        "vsce": "^2.15.0",
+        "vscode": "^1.1.37"
+    }
+}
